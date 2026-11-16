@@ -1,0 +1,70 @@
+{
+  "name": "blog",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "jkker <j@erry.dev>",
+  "repository": "jkker/blog",
+  "type": "module",
+  "imports": {
+    "#/*": "./*"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "node ./scripts/prepare-build.ts && next build && node ./scripts/validate-build.ts",
+    "start": "next start",
+    "check": "vp check",
+    "fix": "vp check --fix",
+    "analyze": "next experimental-analyze --port 4100",
+    "prepare": "vp config"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@vercel/analytics": "^2.0.1",
+    "arktype": "catalog:",
+    "class-variance-authority": "catalog:",
+    "clsx": "^2.1.1",
+    "es-toolkit": "catalog:",
+    "katex": "catalog:",
+    "lucide-react": "^1.72.0",
+    "marked": "catalog:",
+    "next": "^16.4.6",
+    "notion-client": "^8.0.8",
+    "notion-types": "^8.0.8",
+    "notion-utils": "^8.0.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-notion-x": "^8.0.8",
+    "rss": "^1.2.2",
+    "server-only": "catalog:",
+    "sharp": "catalog:",
+    "shiki": "catalog:",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.5",
+    "unstorage": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/react-modal": "catalog:",
+    "@types/rss": "^0.0.32",
+    "babel-plugin-react-compiler": "catalog:",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "type-fest": "catalog:",
+    "typescript": "^7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.13.1",
+      "onFail": "error"
+    }
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.21.0"
+}

@@ -1,0 +1,363 @@
+@reference '../globals.css';
+@import 'katex/dist/katex.min.css';
+
+@layer components {
+  :root {
+    --notion-font: inherit;
+    --fg-color: rgb(55, 53, 47);
+    --fg-color-0: rgba(55, 53, 47, 0.09);
+    --fg-color-1: rgba(55, 53, 47, 0.16);
+    --fg-color-2: rgba(55, 53, 47, 0.4);
+    --fg-color-3: rgba(55, 53, 47, 0.6);
+    --fg-color-4: #000;
+    --fg-color-5: rgba(55, 53, 47, 0.024);
+    --fg-color-6: rgba(55, 53, 47, 0.8);
+    --fg-color-icon: var(--fg-color);
+    --bg-color: #fff;
+    --bg-color-0: rgba(135, 131, 120, 0.15);
+    --bg-color-1: rgb(247, 246, 243);
+    --bg-color-2: rgba(135, 131, 120, 0.15);
+    --select-color-0: rgb(46, 170, 220);
+    --select-color-1: rgba(45, 170, 219, 0.3);
+    --select-color-2: #78dce859;
+  }
+
+  .dark,
+  .dark-mode,
+  html.dark .notion {
+    --fg-color: var(--color-gray-100);
+    --fg-color-0: rgb(255 255 255 / 9%);
+    --fg-color-1: rgb(255 255 255 / 16%);
+    --fg-color-2: rgb(255 255 255 / 40%);
+    --fg-color-3: rgb(255 255 255 / 60%);
+    --fg-color-4: var(--fg-color);
+    --fg-color-5: rgba(255, 255, 255, 0.7);
+    --fg-color-6: #fff;
+    --fg-color-icon: #fff;
+    --bg-color: var(--color-gray-800);
+    --bg-color-0: var(--color-gray-700);
+    --bg-color-1: var(--color-gray-900);
+    --bg-color-2: var(--color-gray-600);
+    --notion-red: #ff6188;
+    --notion-pink: #ff78c7;
+    --notion-blue: #78dce8;
+    --notion-purple: #ab9df2;
+    --notion-teal: #a9dc76;
+    --notion-yellow: #ffd866;
+    --notion-orange: #fc9867;
+    --notion-brown: #ba8974;
+    --notion-gray: #c1c0c0;
+    --notion-red_background: #ff618833;
+    --notion-pink_background: #ff78c733;
+    --notion-blue_background: #78dce833;
+    --notion-purple_background: #ab9df233;
+    --notion-teal_background: #a9dc7633;
+    --notion-yellow_background: #ffd86633;
+    --notion-orange_background: #fc986733;
+    --notion-brown_background: #ba897433;
+    --notion-gray_background: #2d2a2e33;
+    --notion-red_background_co: #ff618865;
+    --notion-pink_background_co: #ff78c765;
+    --notion-blue_background_co: #78dce865;
+    --notion-purple_background_co: #ab9df265;
+    --notion-teal_background_co: #a9dc7665;
+    --notion-yellow_background_co: #ffd86665;
+    --notion-orange_background_co: #fc986765;
+    --notion-brown_background_co: #ba897465;
+    --notion-gray_background_co: #403e41;
+    --notion-item-blue: rgba(120, 220, 232, 0.18);
+    --notion-item-orange: rgba(252, 152, 103, 0.18);
+    --notion-item-green: rgba(169, 220, 118, 0.18);
+    --notion-item-pink: rgba(255, 120, 199, 0.18);
+    --notion-item-brown: rgba(224, 177, 158, 0.18);
+    --notion-item-red: rgba(255, 97, 136, 0.18);
+    --notion-item-yellow: rgba(255, 216, 102, 0.18);
+    --notion-item-default: rgba(252, 252, 250, 0.14);
+    --notion-item-purple: rgba(171, 157, 242, 0.18);
+    --notion-item-gray: rgba(193, 192, 192, 0.18);
+    --notion-item-text-blue: #78dce8;
+    --notion-item-text-orange: #fc9867;
+    --notion-item-text-green: #a9dc76;
+    --notion-item-text-pink: #ff78c7;
+    --notion-item-text-brown: #e0b19e;
+    --notion-item-text-red: #ff8fab;
+    --notion-item-text-yellow: #ffd866;
+    --notion-item-text-default: #fcfcfa;
+    --notion-item-text-purple: #c4b8ff;
+    --notion-item-text-gray: #e5e5e5;
+  }
+}
+
+@layer components {
+  @media (width < 1024px) {
+    .notion-hash-link {
+      margin-left: -16px;
+      padding-right: 0;
+    }
+  }
+
+  html.dark :is(.notion-button, .notion-button-inner) {
+    color: var(--fg-color);
+  }
+
+  .notion-collection {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .notion-table {
+    /* The renderer writes viewport widths inline; tables belong to the article column. */
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .notion-table-view {
+    padding-inline: 0 !important;
+  }
+
+  .notion-column {
+    min-width: 0;
+  }
+
+  .notion-row:has(.notion-collection) {
+    overflow: visible;
+  }
+
+  .notion-collection-card-cover .notion-collection-card-cover-empty {
+    background: url('/images/space.webp') center / cover;
+  }
+
+  .notion-collection-card-cover img {
+    height: 100% !important;
+    object-fit: cover;
+  }
+
+  .notion-inline-code,
+  .notion-code {
+    font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  .notion-code:focus-within .notion-code-copy {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .notion-code .notion-code-copy {
+      opacity: 1;
+    }
+  }
+
+  .notion-h {
+    scroll-margin-top: 72px;
+  }
+
+  .notion-asset-wrapper-image {
+    width: 100%;
+  }
+
+  .notion-quote {
+    border-left-color: var(--color-primary-400);
+    font-style: italic;
+  }
+
+  .notion-link {
+    opacity: 1;
+  }
+
+  html:not(.dark) .notion {
+    --notion-gray: #737373;
+  }
+
+  html:not(.dark) .notion-collection-column-title-body {
+    color: #595959;
+  }
+
+  pre::-webkit-scrollbar {
+    display: none;
+  }
+
+  pre {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .notion-list:has([data-shiki-code-frame]) {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .notion-list:has([data-shiki-code-frame]) > li {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  [data-shiki-code] {
+    @apply m-0 w-full max-w-full overflow-x-auto rounded-none border-none bg-transparent p-4 text-sm leading-6 dark:bg-transparent;
+    background-color: transparent !important;
+    margin: 0 !important;
+    white-space: pre;
+  }
+
+  [data-shiki-code] code {
+    border-left: 0 none !important;
+    box-shadow: none !important;
+    background: none !important;
+    font-size: 0;
+    line-height: 0;
+  }
+
+  [data-shiki-code] code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  [data-shiki-code] .line {
+    display: block;
+    min-height: 1.5rem;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    white-space: pre;
+  }
+
+  [data-shiki-code-frame][data-wrap-code='true'] [data-shiki-code] {
+    overflow-x: hidden;
+    white-space: pre-wrap;
+  }
+
+  [data-shiki-code-frame][data-wrap-code='true'] [data-shiki-code] code {
+    width: 100%;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  [data-shiki-code-frame][data-wrap-code='true'] [data-shiki-code] .line {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  [data-shiki-code],
+  [data-shiki-code] span {
+    background-color: transparent !important;
+  }
+
+  html:not(.dark) [data-shiki-code] span[style*='color:#D73A49'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #D73A49'],
+  html:not(.dark) [data-shiki-code] span[style*='color:#d73a49'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #d73a49'] {
+    color: #b31d28 !important;
+  }
+
+  html:not(.dark) [data-shiki-code] span[style*='color:#E36209'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #E36209'],
+  html:not(.dark) [data-shiki-code] span[style*='color:#e36209'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #e36209'] {
+    color: #9a3412 !important;
+  }
+
+  html:not(.dark) [data-shiki-code] span[style*='color:#22863A'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #22863A'],
+  html:not(.dark) [data-shiki-code] span[style*='color:#22863a'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #22863a'] {
+    color: #116329 !important;
+  }
+
+  html:not(.dark) [data-shiki-code] span[style*='color:#6A737D'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #6A737D'],
+  html:not(.dark) [data-shiki-code] span[style*='color:#6a737d'],
+  html:not(.dark) [data-shiki-code] span[style*='color: #6a737d'],
+  html:not(.dark) [data-shiki-code] span[style*='--shiki-light:#6A737D'],
+  html:not(.dark) [data-shiki-code] span[style*='--shiki-light: #6A737D'],
+  html:not(.dark) [data-shiki-code] span[style*='--shiki-light:#6a737d'],
+  html:not(.dark) [data-shiki-code] span[style*='--shiki-light: #6a737d'] {
+    color: #57606a !important;
+  }
+
+  :is(html.dark, .dark-mode) [data-shiki-code] {
+    color: var(--shiki-dark) !important;
+  }
+
+  :is(html.dark, .dark-mode) .notion-code[data-shiki-highlighted] code {
+    color: #f8f8f2 !important;
+  }
+
+  :is(html.dark, .dark-mode) [data-shiki-code] span,
+  :is(html.dark, .dark-mode) .notion-code[data-shiki-highlighted] code span {
+    color: var(--shiki-dark, currentColor) !important;
+  }
+
+  :is(html.dark, .dark-mode) .notion-code[data-shiki-highlighted] code span {
+    background-color: transparent !important;
+  }
+
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark:#F92672'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark: #F92672'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark:#f92672'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark: #f92672'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark:#F92672'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark: #F92672'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark:#f92672'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark: #f92672'] {
+    color: #ff8fc0 !important;
+  }
+
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark:#88846F'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark: #88846F'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark:#88846f'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark: #88846f'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark:#88846F'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark: #88846F'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark:#88846f'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark: #88846f'] {
+    color: #cac4af !important;
+  }
+
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark:#AE81FF'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark: #AE81FF'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark:#ae81ff'],
+  :is(html.dark, .dark-mode) [data-shiki-code] span[style*='--shiki-dark: #ae81ff'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark:#AE81FF'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark: #AE81FF'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark:#ae81ff'],
+  :is(html.dark, .dark-mode)
+    .notion-code[data-shiki-highlighted]
+    code
+    span[style*='--shiki-dark: #ae81ff'] {
+    color: #d6c2ff !important;
+  }
+}

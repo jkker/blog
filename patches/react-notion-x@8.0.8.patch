@@ -1,0 +1,49 @@
+diff --git a/build/src-Hmol2Mwb.js b/build/src-Hmol2Mwb.js
+index 8bb841dd8ce9de6185ad287211e90fb1bf35d45f..bba2bcb2545fade3a434848b543aaee5daa684ce 100644
+--- a/build/src-Hmol2Mwb.js
++++ b/build/src-Hmol2Mwb.js
+@@ -2705,22 +2705,29 @@ function Block$1(props) {
+ 			const isTopLevel = block.type !== ((_getBlockValue2 = getBlockValue(recordMap.block[block.parent_id])) === null || _getBlockValue2 === void 0 ? void 0 : _getBlockValue2.type);
+ 			const start = getListNumber(block.id, recordMap.block);
+ 			if (block.content) {
+-				const listItem = block.properties ? /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Text, {
+-					value: block.properties.title,
+-					block
+-				}) }) : null;
+-				if (block.type === "bulleted_list") output = /* @__PURE__ */ jsxs(Fragment, { children: [listItem, /* @__PURE__ */ jsx("ul", {
++				const childNodes = React.Children.toArray(children);
++				const sameTypeListChildren = [];
++				const otherChildren = [];
++				block.content.forEach((contentBlockId, index) => {
++					const childBlock = getBlockValue(recordMap.block[contentBlockId]);
++					const child = childNodes[index];
++					if (!child) return;
++					if (childBlock?.type === block.type) sameTypeListChildren.push(child);
++					else otherChildren.push(child);
++				});
++				const nestedSameTypeList = sameTypeListChildren.length > 0 ? block.type === "bulleted_list" ? jsx("ul", {
+ 					className: cs("notion-list", "notion-list-disc", blockId),
+-					children
+-				})] });
+-				else {
+-					const nestingLevel = getListNestingLevel(block.id, recordMap.block);
+-					output = /* @__PURE__ */ jsxs(Fragment, { children: [listItem, /* @__PURE__ */ jsx("ol", {
+-						className: cs("notion-list", "notion-list-numbered", blockId),
+-						style: { listStyleType: getListStyle(nestingLevel + 1) },
+-						children
+-					})] });
+-				}
++					children: sameTypeListChildren
++				}) : jsx("ol", {
++					className: cs("notion-list", "notion-list-numbered", blockId),
++					style: { listStyleType: getListStyle(getListNestingLevel(block.id, recordMap.block) + 1) },
++					children: sameTypeListChildren
++				}) : null;
++				output = block.properties ? jsxs("li", { children: [
++					jsx(Text, { value: block.properties.title, block }),
++					otherChildren,
++					nestedSameTypeList
++				] }) : null;
+ 			} else output = block.properties ? /* @__PURE__ */ jsx("li", { children: /* @__PURE__ */ jsx(Text, {
+ 				value: block.properties.title,
+ 				block

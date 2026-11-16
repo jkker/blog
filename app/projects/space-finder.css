@@ -1,0 +1,35 @@
+.space-finder-timeline {
+  isolation: isolate;
+}
+
+.space-finder-scale {
+  width: 4rem;
+}
+
+.space-finder-heading {
+  height: 48px;
+}
+
+.space-finder-tick {
+  height: 48px;
+  line-height: 1;
+}
+
+.space-finder-room {
+  width: 96px;
+}
+
+.space-finder-day {
+  height: 1392px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    color-mix(in srgb, currentColor 15%, transparent) 0 1px,
+    transparent 1px 48px
+  );
+}
+
+.space-finder-event {
+  left: 6px;
+  right: 6px;
+  overflow-wrap: anywhere;
+}
