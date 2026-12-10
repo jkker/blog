@@ -19,7 +19,12 @@ type CacheEntry<TValue extends StorageValue> = Omit<typeof cacheEntry.infer, 'va
 }
 
 const storage = prefixStorage<StorageValue>(
-  createStorage({ driver: DEV ? fsLite({ base: './cache' }) : memory() }),
+  createStorage({
+    driver:
+      process.env.NODE_ENV === 'test' && !DEV
+        ? memory()
+        : fsLite({ base: DEV ? './cache' : '.next/cache/notion' }),
+  }),
   'v2',
 )
 

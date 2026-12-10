@@ -1,7 +1,7 @@
 import 'server-only'
-import { unstable_cache } from 'next/cache'
 import { getAllPagesInSpace, getBlockValue, getPageProperty } from 'notion-utils'
 
+import { cache } from '#/lib/cache'
 import { DEV } from '#/lib/env'
 import type { SiteMap } from '#/lib/types'
 import {
@@ -14,7 +14,7 @@ import {
 import { notion } from './client.server'
 import { getCanonicalPageId } from './url'
 
-export const getSiteMap = unstable_cache(
+export const getSiteMap = cache(
   async () => {
     const pageMap = await getAllPagesInSpace(
       rootNotionPageId,
@@ -61,12 +61,15 @@ export const getSiteMap = unstable_cache(
 
     return { canonicalPageMap }
   },
-  [
-    'notion-route-index',
-    rootNotionPageId,
-    rootNotionSpaceId ?? '',
-    String(includeNotionIdInUrls),
-    JSON.stringify(pageUrlOverrides),
-  ],
-  { revalidate: DEV ? 900 : false },
+  {
+    base: 'notion-route-index',
+    ttl: DEV ? 900_000 : 0,
+    getKey: () =>
+      JSON.stringify([
+        rootNotionPageId,
+        rootNotionSpaceId,
+        includeNotionIdInUrls,
+        pageUrlOverrides,
+      ]),
+  },
 )
