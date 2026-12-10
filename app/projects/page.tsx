@@ -38,8 +38,6 @@ const projectLinks = [
   cover: string
 }>
 
-export const revalidate = 3600
-
 export const metadata: Metadata = {
   title: pageTitle,
   description: pageDescription,

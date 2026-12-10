@@ -4,8 +4,7 @@ import { getHomePageData } from '#/lib/notion/page-data'
 import { resolveInternalHref } from '#/lib/utils'
 import { name, siteUrl } from '#/site.config'
 
-export const revalidate = 86_400
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 export async function GET() {
   const { postList } = await getHomePageData()

@@ -10,6 +10,7 @@ import {
   getBlockCollectionId,
   getPageProperty,
   getPageTableOfContents,
+  getStableNotionFileSource,
   mergeRecordMaps,
   normalizeUrl,
   parsePageId,
@@ -132,28 +133,42 @@ const getNavigationLinkRecordMaps = cache(
 
 const getNotionPage = cache(
   async (pageId: string): Promise<ExtendedRecordMap> => {
-    let recordMap = await notion.getPage(pageId)
+    let recordMap = await notion.getPage(pageId, { signFileUrls: false })
 
     for (const navigationLinkRecordMap of await getNavigationLinkRecordMaps())
       recordMap = mergeRecordMaps(recordMap, navigationLinkRecordMap)
 
     sanitizePublicRecordMap(recordMap, pageId)
+    // Resolve uploaded files through Notion when opened. S3 signatures expire after the build.
+    for (const box of Object.values(recordMap.block)) {
+      const block = getBlockValue(box)
+      if (
+        block?.type !== 'pdf' &&
+        block?.type !== 'file' &&
+        block?.type !== 'video' &&
+        block?.type !== 'audio'
+      )
+        continue
+      const source = block.properties?.source?.[0]?.[0]
+      const file = source && getStableNotionFileSource(source)
+      if (file) {
+        const params = new URLSearchParams({ table: 'block', id: block.id })
+        recordMap.signed_urls[block.id] =
+          `https://app.notion.com/signed/${encodeURIComponent(file)}?${params}`
+      }
+    }
     if (isPreviewImageSupportEnabled) recordMap.preview_images = await getPreviewImageMap(recordMap)
 
     normalizeCollectionQuerySorts(recordMap)
     return recordMap
   },
   {
-    base: 'notion-page',
+    base: 'notion-page-static-media',
     ttl: 1000 * 60 * 60 * 24,
   },
 )
 
-async function resolveNotionPage(rawPageId?: string) {
-  const pageId =
-    rawPageId && rawPageId !== 'index'
-      ? await resolveCanonicalPageId(rawPageId)
-      : parsePageId(rootNotionPageId)
+async function getPublicPage(pageId = parsePageId(rootNotionPageId)) {
   if (!pageId) return null
 
   let recordMap: ExtendedRecordMap
@@ -195,7 +210,7 @@ async function resolveCanonicalPageId(rawPageId: string): Promise<string | undef
 
 export const getHomePageData = cache(
   async function getHomePageData() {
-    const page = await resolveNotionPage()
+    const page = await getPublicPage()
     if (!page) throw new Error('Unable to resolve public home page')
     const { recordMap } = page
 
@@ -249,9 +264,15 @@ export const getHomePageData = cache(
   },
 )
 
-export const getDynamicPageData = cache(
-  async function getDynamicPageData(rawPageId: string) {
-    const page = await resolveNotionPage(rawPageId)
+export async function getDynamicPageData(rawPageId: string) {
+  const id =
+    rawPageId === 'index' ? parsePageId(rootNotionPageId) : await resolveCanonicalPageId(rawPageId)
+  return id ? getArticleData(id) : null
+}
+
+const getArticleData = cache(
+  async (id: string) => {
+    const page = await getPublicPage(id)
     if (!page) return null
     const { recordMap, block, pageId } = page
 
@@ -314,9 +335,8 @@ export const getDynamicPageData = cache(
     }
   },
   {
-    base: 'notion-dynamic-page-data',
+    base: 'notion-article-by-id',
     ttl: 1000 * 60 * 15,
-    getKey: (rawPageId) => rawPageId,
   },
 )
 

@@ -16,9 +16,15 @@
 - Responsive layouts with light and dark themes
 - Automatic table of contents and reading progress
 - Syntax-highlighted code with copy controls
-- Optimized images and low-quality placeholders
-- Incremental static regeneration, readable URLs, and social metadata
+- Responsive cover art and build-time image placeholders
+- Static HTML, readable URLs, and social metadata
 - [RSS feed](https://erry.dev/feed.xml)
+
+## Publishing
+
+Each deployment reads the public Notion pages and builds the site into `out/`. Redeploy after publishing, editing, or unpublishing a page in Notion. Articles, RSS, project tools, and the 404 page are served as static files.
+
+Run `pnpm build` and then `pnpm start` to preview the same files locally.
 
 ## Projects
 

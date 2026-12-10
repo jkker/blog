@@ -2,6 +2,7 @@ import 'server-only'
 import { unstable_cache } from 'next/cache'
 import { getAllPagesInSpace, getBlockValue, getPageProperty } from 'notion-utils'
 
+import { DEV } from '#/lib/env'
 import type { SiteMap } from '#/lib/types'
 import {
   rootNotionPageId,
@@ -67,5 +68,5 @@ export const getSiteMap = unstable_cache(
     String(includeNotionIdInUrls),
     JSON.stringify(pageUrlOverrides),
   ],
-  { revalidate: 900, tags: ['notion-content'] },
+  { revalidate: DEV ? 900 : false },
 )

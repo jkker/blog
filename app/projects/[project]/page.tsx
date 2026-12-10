@@ -7,6 +7,8 @@ import { SiteChrome } from '#/app/_components/SiteChrome'
 
 import { CalendarSubscriber, SpaceFinder } from '../tools'
 
+export const dynamicParams = false
+
 const projects = {
   'nyu-academic-calendar': {
     cover: '/images/nyu.avif',

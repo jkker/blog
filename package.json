@@ -12,7 +12,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node ./scripts/prepare-build.ts && next build && node ./scripts/validate-build.ts",
-    "start": "next start",
+    "start": "serve out --config ../serve.json --no-clipboard",
     "check": "vp check",
     "fix": "vp check --fix",
     "analyze": "next experimental-analyze --port 4100",
@@ -51,6 +51,7 @@
     "@types/rss": "^0.0.32",
     "babel-plugin-react-compiler": "catalog:",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "serve": "catalog:",
     "type-fest": "catalog:",
     "typescript": "^7.0.2",
     "vite": "catalog:",

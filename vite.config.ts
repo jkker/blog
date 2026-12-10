@@ -14,6 +14,7 @@ export default defineConfig({
   fmt: {
     ignorePatterns: [
       '.next',
+      'out',
       '.agents',
       'coverage',
       'next-env.d.ts',
@@ -164,6 +165,7 @@ export default defineConfig({
     ],
     ignorePatterns: [
       '.next',
+      'out',
       'coverage',
       'next-env.d.ts',
       'node_modules',

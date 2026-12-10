@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { parsePageId } from 'notion-utils'
 
 import { ArticleToolbar } from '#/app/[pageId]/_components/ArticleToolbar'
 import { NotionPage } from '#/app/[pageId]/_components/NotionPage'
@@ -10,19 +11,24 @@ import { SiteChrome } from '#/app/_components/SiteChrome'
 import { getDynamicPageData, renderBlogDescriptionHtml } from '#/lib/notion/page-data'
 import { getSiteMap } from '#/lib/notion/site-map'
 import { trimSlashes } from '#/lib/utils'
-import { pageUrlOverrides } from '#/site.config'
+import { pageUrlOverrides, rootNotionPageId } from '#/site.config'
 
-export const revalidate = 3600
-export const runtime = 'nodejs'
-export const dynamicParams = true
+export const dynamicParams = false
 
 type DynamicNotionPageParams = { pageId: string }
 type DynamicNotionPageProps = { params: Promise<DynamicNotionPageParams> }
 
 export async function generateStaticParams() {
   const { canonicalPageMap } = await getSiteMap()
+  const ids = new Set([
+    rootNotionPageId,
+    ...Object.values(pageUrlOverrides),
+    ...Object.values(canonicalPageMap),
+  ])
   return [
     ...new Set([
+      ...Array.from(ids, (id) => id.replaceAll('-', '')),
+      ...Array.from(ids, (id) => parsePageId(id)).filter((id) => id != null),
       ...Object.keys(pageUrlOverrides).map(trimSlashes),
       ...Object.keys(canonicalPageMap),
     ]),

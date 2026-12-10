@@ -2,7 +2,7 @@
 
 import dynamic from 'next/dynamic'
 import NextImage from 'next/image'
-import type { Block, EquationBlock } from 'notion-types'
+import type { EquationBlock } from 'notion-types'
 import { Fragment, isValidElement, useState, useSyncExternalStore } from 'react'
 import type ReactModal from 'react-modal'
 import type { Property as CollectionProperty } from 'react-notion-x/third-party/collection'
@@ -78,7 +78,7 @@ function NotionImage(props: NotionImageProps) {
       ref={checkImage}
       quality={props.quality ?? 70}
       sizes={props.sizes ?? '(max-width: 1024px) calc(100vw - 4rem), 768px'}
-      unoptimized={props.unoptimized || animated || src.startsWith('/_next/image?')}
+      unoptimized={props.unoptimized || animated}
       onError={handleImageError}
     />
   )
@@ -183,13 +183,6 @@ function NotionPdf({ file }: React.ComponentProps<typeof PdfComponent>) {
   )
 }
 
-function mapRenderedImageUrl(url: string | undefined, block: Block) {
-  const mapped = mapImageUrl(url, block)
-  if (!mapped?.startsWith('https://app.notion.com/image/') || mapped.toLowerCase().includes('.gif'))
-    return mapped
-  return `/_next/image?url=${encodeURIComponent(mapped)}&w=1920&q=75`
-}
-
 function NotionLink({ children, href, ...props }: React.ComponentProps<typeof Link>) {
   const text =
     isValidElement<{ children?: React.ReactNode }>(children) && children.type === Fragment
@@ -283,7 +276,7 @@ export function NotionPage({
           showCollectionViewDropdown={false}
           showTableOfContents={false}
           mapPageUrl={siteMapPageUrl}
-          mapImageUrl={mapRenderedImageUrl}
+          mapImageUrl={mapImageUrl}
           pageHeader={<h2 className="sr-only">{contentHeading} content</h2>}
           defaultPageCover={defaultPageCover}
           className={cn(

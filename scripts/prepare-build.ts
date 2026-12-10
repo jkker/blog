@@ -7,7 +7,6 @@ for (const entry of await readdir('.next'))
     await rm(join('.next', entry), { recursive: true, force: true })
 
 for (const entry of await readdir('.next/cache'))
-  if (entry !== 'fetch-cache' && entry !== 'images')
-    await rm(join('.next/cache', entry), { recursive: true, force: true })
+  if (entry !== 'images') await rm(join('.next/cache', entry), { recursive: true, force: true })
 
-console.log('Prepared a clean build; retained HTTP, image, and development caches.')
+console.log('Prepared a fresh content build.')

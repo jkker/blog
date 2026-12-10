@@ -4,7 +4,7 @@ import { getSiteMap } from '#/lib/notion/site-map'
 import { trimSlashes } from '#/lib/utils'
 import { navigationLinks, pageUrlOverrides, siteUrl } from '#/site.config'
 
-export const revalidate = 3600
+export const dynamic = 'force-static'
 
 const staticRoutes = ['', 'feed', 'projects/nyu-academic-calendar', 'projects/nyu-space'] as const
 

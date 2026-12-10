@@ -13,8 +13,6 @@ import { getHomePageData, type BlogPost } from '#/lib/notion/page-data'
 import { formatShortDate, resolveInternalHref } from '#/lib/utils'
 import { description, name } from '#/site.config'
 
-export const revalidate = 3600
-
 export const metadata: Metadata = {
   title: name,
   description,
