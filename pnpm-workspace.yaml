@@ -8,7 +8,7 @@ catalog:
   server-only: ^0.0.1
   sharp: ^0.35.5
   shiki: ^4.6.0
-  type-fest: ^5.10.0
+  type-fest: ^6.0.3
   unstorage: ^1.17.6
   vite: npm:@voidzero-dev/vite-plus-core@1.6.0
   vitest: 5.1.0
